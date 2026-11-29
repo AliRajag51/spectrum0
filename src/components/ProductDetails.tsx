@@ -75,7 +75,7 @@ function Gallery({ product }: { product: StorefrontProduct }) {
             <Image
               key={current}
               src={current}
-              alt={product.name}
+              alt={product.imageAlt}
               fill
               priority
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 600px"

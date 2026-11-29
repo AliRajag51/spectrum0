@@ -48,6 +48,7 @@ yarn-error.log*
 # local account data (removed)
 .local-data/
 .env*
+.env.example
 
 # Generated sample COA (copied into public/assets by scripts/generate-sample-coa.py)
 /output/

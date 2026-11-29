@@ -70,7 +70,7 @@ function HeroProduct({
       <div data-aos="zoom-in-up" data-aos-duration="1100">
         <Image
           src={image}
-          alt={`${product?.name || "Spectrum Biosciences"} research product`}
+          alt={product?.imageAlt || "Spectrum Biosciences research product"}
           width={500}
           height={700}
           priority
@@ -154,7 +154,7 @@ function FeaturedProduct({ product }: { product?: StorefrontProduct }) {
         {product.image ? (
           <Image
             src={product.image}
-            alt={product.name}
+            alt={product.imageAlt}
             fill
             sizes="(max-width: 640px) 105px, 125px"
             className="object-cover drop-shadow-[0_10px_15px_rgba(35,0,40,0.2)] transition-transform duration-500 group-hover:scale-110"

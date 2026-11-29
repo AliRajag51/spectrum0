@@ -25,6 +25,12 @@ add_filter( 'wp_redirect_status', static function ( $status, $location ) {
 // Apex URLs WordPress has no page for (e.g. /about/) belong to the storefront.
 add_action( 'template_redirect', static function () {
 	if ( ! spectrum_seo_active() || ! is_404() || is_admin() || ! in_array( $_SERVER['REQUEST_METHOD'] ?? 'GET', array( 'GET', 'HEAD' ), true ) ) return;
+	$path = '/' . trim( (string) wp_parse_url( (string) wp_unslash( $_SERVER['REQUEST_URI'] ?? '' ), PHP_URL_PATH ), '/' );
+	if ( in_array( $path, array( '/product/cagrilintide', '/product/eloralintinde', '/product/eloralintide' ), true ) ) {
+		remove_action( 'template_redirect', 'wp_old_slug_redirect' );
+		remove_action( 'template_redirect', 'redirect_canonical' );
+		return;
+	}
 	$target = class_exists( 'NVM_Storefront_Router' ) ? NVM_Storefront_Router::target_for_request() : null;
 	if ( ! $target || 0 !== strpos( $target, SPECTRUM_WWW . '/' ) ) return;
 	$path = (string) wp_parse_url( $target, PHP_URL_PATH );

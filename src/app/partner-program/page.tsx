@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -13,12 +13,8 @@ import {
   Gift,
   Handshake,
   Link2,
-  Minus,
-  Plus,
   ShieldCheck,
 } from "lucide-react";
-import { useProducts } from "@/components/providers/ProductsProvider";
-import type { StorefrontProduct, StorefrontVariant } from "@/lib/storefront";
 
 const usd = (amount: number) =>
   new Intl.NumberFormat("en-US", {
@@ -140,25 +136,6 @@ const benefits = [
   },
 ];
 
-const suggestedSlugs = ["bpc-157", "tesamorelin", "selank", "tb-500"];
-
-type PricedItem = {
-  product: StorefrontProduct;
-  variant: StorefrontVariant & { price: number };
-};
-
-/* Only strengths with a known price can go into the estimate. */
-function featuredItems(products: StorefrontProduct[]): PricedItem[] {
-  return suggestedSlugs.flatMap((slug) => {
-    const product = products.find((item) => item.slug === slug);
-    if (!product) return [];
-    const variant =
-      product.variants[product.defaultVariant] ?? product.variants[0];
-    if (!variant || variant.price == null) return [];
-    return [{ product, variant: { ...variant, price: variant.price } }];
-  });
-}
-
 function SectionHeading({
   eyebrow,
   title,
@@ -182,37 +159,13 @@ function SectionHeading({
 }
 
 function EarningsEstimator() {
-  const products = useProducts();
-  const featured = useMemo(() => featuredItems(products), [products]);
-  const [selected, setSelected] = useState<Record<string, number>>(() =>
-    Object.fromEntries(
-      featured.map(({ product }, i) => [product.id, i === 0 ? 1 : 0]),
-    ),
-  );
+  const [orderValue, setOrderValue] = useState(100);
   const [orders, setOrders] = useState(24);
-  const orderValue = useMemo(
-    () =>
-      featured.reduce(
-        (sum, { product, variant }) =>
-          sum + variant.price * (selected[product.id] || 0),
-        0,
-      ),
-    [featured, selected],
-  );
   const monthlyRevenue = orderValue * orders;
   const tier =
     [...tiers].reverse().find((item) => monthlyRevenue >= item.minimum) ||
     tiers[0];
   const commission = monthlyRevenue * tier.rate;
-  const itemsCount = Object.values(selected).reduce((sum, qty) => sum + qty, 0);
-
-  const changeQuantity = (id: string, delta: number) => {
-    setSelected((current) => ({
-      ...current,
-      [id]: Math.max(0, Math.min(10, (current[id] || 0) + delta)),
-    }));
-  };
-
   return (
     <section
       id="earnings"
@@ -222,7 +175,7 @@ function EarningsEstimator() {
         <SectionHeading
           eyebrow="Earnings estimator"
           title="See what referrals could earn."
-          description="Build a sample order using live catalogue prices, then adjust monthly referrals. The calculator uses proposed commission tiers and is an illustration—not an earnings guarantee."
+          description="Enter a sample order value, then adjust monthly referrals. The calculator uses proposed commission tiers and is an illustration—not an earnings guarantee."
         />
         <div className="mt-10 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_390px] lg:gap-8">
           <div className="rounded-[24px] border border-[#E9DDEA] bg-white p-5 sm:p-7">
@@ -232,66 +185,31 @@ function EarningsEstimator() {
                   Your sample order
                 </h3>
                 <p className="mt-1 text-sm text-[#857789]">
-                  Choose products and quantities per referred order.
+                  Enter an illustrative value per referred order.
                 </p>
               </div>
               <span className="text-primary rounded-full bg-[#F6E5F7] px-4 py-2 text-sm font-semibold">
-                {itemsCount} items
+                USD
               </span>
             </div>
-            <div className="divide-y divide-[#EEE6EF]">
-              {featured.map(({ product, variant }) => {
-                const quantity = selected[product.id] || 0;
-                return (
-                  <div
-                    key={product.id}
-                    className="flex items-center gap-3 py-4 sm:gap-5"
-                  >
-                    <div className="relative size-16 shrink-0 overflow-hidden rounded-[14px] bg-[#F8EFF9] sm:size-20">
-                      {product.image && (
-                        <Image
-                          src={product.image}
-                          alt={product.name}
-                          fill
-                          sizes="80px"
-                          className="object-cover"
-                        />
-                      )}
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <p className="font-heading text-primary text-base font-bold sm:text-lg">
-                        {product.name}
-                      </p>
-                      <p className="mt-1 text-sm text-[#8B7B8E]">
-                        {variant.label} · {usd(variant.price)}
-                      </p>
-                    </div>
-                    <div className="flex h-10 shrink-0 items-center rounded-full border border-[#E8DCEA] bg-white p-1">
-                      <button
-                        type="button"
-                        onClick={() => changeQuantity(product.id, -1)}
-                        disabled={quantity === 0}
-                        aria-label={`Remove one ${product.name}`}
-                        className="text-primary grid size-8 place-items-center rounded-full transition-colors hover:bg-[#F6E5F7] disabled:opacity-30"
-                      >
-                        <Minus size={16} />
-                      </button>
-                      <span className="text-primary w-7 text-center text-base font-semibold">
-                        {quantity}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => changeQuantity(product.id, 1)}
-                        disabled={quantity === 10}
-                        aria-label={`Add one ${product.name}`}
-                        className="text-primary grid size-8 place-items-center rounded-full transition-colors hover:bg-[#F6E5F7] disabled:opacity-30"
-                      >
-                        <Plus size={16} />
-                      </button>
-                    </div>
-                  </div>
-                );
-              })}
+            <div className="py-5">
+              <label
+                htmlFor="sample-order-value"
+                className="text-primary block text-sm font-semibold"
+              >
+                Order value (USD)
+              </label>
+              <input
+                id="sample-order-value"
+                type="number"
+                min="0"
+                step="1"
+                value={orderValue}
+                onChange={(event) =>
+                  setOrderValue(Math.max(0, Number(event.target.value) || 0))
+                }
+                className="text-primary mt-3 w-full rounded-[14px] border border-[#E8DCEA] bg-white px-4 py-3 text-lg font-semibold"
+              />
             </div>
             <div className="mt-3 flex items-center justify-between border-t border-[#EEE6EF] pt-5">
               <span className="text-base font-semibold text-[#625468]">

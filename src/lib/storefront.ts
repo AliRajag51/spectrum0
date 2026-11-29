@@ -1,4 +1,5 @@
 import type { Product } from "./types";
+import { productIdentityFor } from "../data/product-identities.ts";
 
 /* The product shape Spectrum's UI components were built around. Every card,
    the product page, Quick View, search and the cart suggestions read this;
@@ -23,6 +24,7 @@ export type StorefrontProduct = {
   category: string;
   description: string;
   image: string;
+  imageAlt: string;
   thumbnail?: string;
   badge: string | null;
   variants: StorefrontVariant[];
@@ -30,6 +32,12 @@ export type StorefrontProduct = {
 };
 
 export function toStorefrontProduct(product: Product): StorefrontProduct {
+  const identity = productIdentityFor(product.id);
+  const imageFilename = product.image.split(/[?#]/, 1)[0]?.split("/").at(-1);
+  const imageAlt =
+    identity && imageFilename?.toLowerCase() === identity.imageFilename
+      ? `Vial labeled ${identity.originalName}; listed as ${product.name}`
+      : product.name;
   const variants = product.variations.map((variation) => ({
     id: variation.id,
     ...(variation.externalId ? { externalId: variation.externalId } : {}),
@@ -48,6 +56,7 @@ export function toStorefrontProduct(product: Product): StorefrontProduct {
     category: product.category,
     description: product.description,
     image: product.image,
+    imageAlt,
     ...(product.thumbnail ? { thumbnail: product.thumbnail } : {}),
     badge: product.badge ?? null,
     variants,

@@ -200,7 +200,7 @@ export default function HeaderSearch({ open, onClose }: HeaderSearchProps) {
           {product.image ? (
             <Image
               src={product.image}
-              alt={product.name}
+              alt={product.imageAlt}
               fill
               sizes="75px"
               className="object-cover transition-transform duration-500 group-hover:scale-110"

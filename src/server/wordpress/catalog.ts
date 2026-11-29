@@ -25,7 +25,7 @@ import {
    visitor browsing never causes a WordPress request. */
 
 const STORE_PAGE_SIZE = 100;
-const CATALOG_TTL_SECONDS = 3600;
+const CATALOG_TTL_SECONDS = 60;
 
 export interface CatalogRepository {
   listProducts(): Promise<Product[]>;

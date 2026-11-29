@@ -20,7 +20,6 @@ export const metadata = {
 const images = {
   bpc: "/products/BPC-157.webp",
   ghk: "/products/ghk-cu.webp",
-  tesamorelin: "/products/tesamorelin.webp",
   blend: "/products/glow-blend.webp",
   tb: "/products/tb-500.webp",
 };

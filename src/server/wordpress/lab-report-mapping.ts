@@ -1,5 +1,6 @@
 ﻿import { z } from "zod";
 import { labReportCards } from "../../lib/lab-report-cards.ts";
+import { currentSlugForReportKey } from "../../data/product-identities.ts";
 import type { LabReport as DirectoryReport } from "../../lib/lab-reports.ts";
 import type { ArchivedReport, Batch, Category, Product } from "../../lib/types.ts";
 import type { ProductReport } from "../../lib/types.ts";
@@ -129,7 +130,9 @@ function resolve(reports: LabReport[], products: Product[]): ResolvedReport[] {
   const resolved: ResolvedReport[] = [];
   const seen = new Set<string>();
   for (const report of [...reports].sort(newestFirst)) {
-    const product = report.product_key ? byKey.get(report.product_key) : undefined;
+    const product = report.product_key
+      ? byKey.get(currentSlugForReportKey(report.product_key))
+      : undefined;
     /* `unmatched`, and anything naming a product this storefront does not
        sell, stays in the library and reaches no product page (section 9.2). */
     if (!product) continue;
@@ -287,7 +290,9 @@ export function toDirectoryReports(
   return reports
     .filter((report) => report.link !== "unmatched")
     .map((report, index) => {
-      const product = report.product_key ? byKey.get(report.product_key) : undefined;
+      const product = report.product_key
+        ? byKey.get(currentSlugForReportKey(report.product_key))
+        : undefined;
       const known = cards.get(normaliseReportTitle(report.title));
       const image = known?.card.image ?? product?.image;
       const previous = report.previous;

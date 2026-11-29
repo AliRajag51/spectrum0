@@ -146,7 +146,7 @@ export default function QuickView({ product, onClose }: QuickViewProps) {
               {product.image ? (
                 <Image
                   src={product.image}
-                  alt={product.name}
+                  alt={product.imageAlt}
                   fill
                   priority
                   sizes="(max-width: 768px) 100vw, 450px"

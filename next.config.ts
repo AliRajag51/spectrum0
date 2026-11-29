@@ -24,15 +24,14 @@ const config: NextConfig = {
   eslint: { ignoreDuringBuilds: true },
   images: { remotePatterns: wooImagePatterns() },
   async redirects() {
-    // Renamed for the PRISM review: old product addresses move permanently.
     return [
-      { source: "/products/cagrilintide", destination: "/products/sb-cg", permanent: true },
-      { source: "/products/eloralintinde", destination: "/products/sb-el", permanent: true },
-      { source: "/products/eloralintide", destination: "/products/sb-el", permanent: true },
-      { source: "/product/cagrilintide", destination: "/products/sb-cg", permanent: true },
-      { source: "/product/eloralintinde", destination: "/products/sb-el", permanent: true },
       // Old WooCommerce product addresses (/product/<slug>) land on the storefront page.
-      { source: "/product/:slug", destination: "/products/:slug", permanent: true },
+      // Retired and renamed product slugs must reach a 404 without forwarding.
+      {
+        source: "/product/:slug((?!cagrilintide$|eloralintinde$|eloralintide$|melanotan-i$|oxytocin$|pt-141$|sermorelin$|ss-31$|tesamorelin$|tesamorelin-ipamorelin-blend$|thymosin-alpha-1$)[^/]+)",
+        destination: "/products/:slug",
+        permanent: true,
+      },
     ];
   },
   async headers() {

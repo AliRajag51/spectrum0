@@ -53,7 +53,7 @@ function BestsellerCard({ product }: { product: StorefrontProduct }) {
               {product.image ? (
                 <Image
                   src={product.image}
-                  alt={product.name}
+                  alt={product.imageAlt}
                   fill
                   sizes="(max-width: 640px) 245px, (max-width: 1024px) 280px, 310px"
                   className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-110"

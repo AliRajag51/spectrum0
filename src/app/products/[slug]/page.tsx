@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { productIdentityFor } from "@/data/product-identities";
+import { env } from "@/env";
 import ProductDetails from "@/components/ProductDetails";
 import { getProduct, getStorefrontProduct, getStorefrontProducts } from "@/server/catalog";
 import { getLabReports } from "@/server/lab-reports";
@@ -48,11 +50,37 @@ export default async function ProductPage({ params }: ProductPageProps) {
     getProduct(product.id),
   ]);
 
+  const identity = productIdentityFor(product.slug);
+  const structuredData = identity
+    ? {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        name: product.name,
+        alternateName: identity.originalName,
+        description: product.description,
+        url: new URL(
+          `/products/${product.slug}`,
+          env.NEXT_PUBLIC_SITE_URL,
+        ).toString(),
+        image: new URL(product.image, env.NEXT_PUBLIC_SITE_URL).toString(),
+      }
+    : null;
+
   return (
-    <ProductDetails
-      product={product}
-      batches={currentBatchesFor(product.name, library.batches)}
-      specs={domainProduct?.specs ?? {}}
-    />
+    <>
+      {structuredData && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+          }}
+        />
+      )}
+      <ProductDetails
+        product={product}
+        batches={currentBatchesFor(product.name, library.batches)}
+        specs={domainProduct?.specs ?? {}}
+      />
+    </>
   );
 }
