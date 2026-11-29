@@ -20,6 +20,15 @@ export const PACK_OPTIONS: PackOption[] = [
 ];
 
 /** Preview of a pack's price for display, in dollars. Not a charged price. */
+/** The tier WooCommerce applies to a line: the largest pack the quantity
+    reaches discounts the whole line (Bundle & Save, saved in WordPress as
+    2+ = 5%, 5+ = 9%, 10+ = 15%). */
+export const discountForQuantity = (quantity: number) =>
+  PACK_OPTIONS.reduce(
+    (best, pack) => (quantity >= pack.quantity ? pack.discountPercent : best),
+    0,
+  );
+
 export const getPackPrice = (unitPrice: number, quantity: number, discountPercent: number) =>
   Math.round(unitPrice * quantity * (1 - discountPercent / 100) * 100) / 100;
 

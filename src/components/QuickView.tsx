@@ -15,6 +15,7 @@ import { useCart } from "@/context/CartContext";
 import {
   PACK_OPTIONS,
   getPackPrice,
+  discountForQuantity,
   formatMoney,
 } from "@/data/product-detail-config";
 import type { StorefrontProduct } from "@/lib/storefront";
@@ -42,18 +43,9 @@ export default function QuickView({ product, onClose }: QuickViewProps) {
   const hasPrice = variant?.price != null;
   const unitPrice = variant?.price ?? 0;
 
-  const bundleActive = Boolean(pack && quantity >= packSize);
-  const discount = bundleActive && pack ? pack.discountPercent : 0;
-
-  const extraBottles = bundleActive ? quantity - packSize : 0;
-
-  const totalPrice = bundleActive
-    ? Math.round(
-        (getPackPrice(unitPrice, packSize, discount) +
-          extraBottles * unitPrice) *
-          100,
-      ) / 100
-    : Math.round(quantity * unitPrice * 100) / 100;
+  /* Same rule WooCommerce charges: the tier applies to the whole line. */
+  const discount = discountForQuantity(quantity);
+  const totalPrice = getPackPrice(unitPrice, quantity, discount);
 
   /* The catalogue carries an in/out flag, not a count, so quantity is only
      capped by the cart itself. */
@@ -90,18 +82,8 @@ export default function QuickView({ product, onClose }: QuickViewProps) {
     try {
       setCartError("");
 
-      let added: boolean;
-      if (bundleActive) {
-        added = await addItem(product, variant, 1, { packSize });
-
-        if (added && extraBottles > 0) {
-          added = await addItem(product, variant, extraBottles, {
-            packSize: 1,
-          });
-        }
-      } else {
-        added = await addItem(product, variant, quantity, { packSize: 1 });
-      }
+      // One line of `quantity`; WooCommerce applies the bundle tier to it.
+      const added = await addItem(product, variant, quantity, { packSize: 1 });
 
       if (!added) {
         setCartError("Unable to add product to cart.");

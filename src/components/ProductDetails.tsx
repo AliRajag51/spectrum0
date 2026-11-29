@@ -24,6 +24,7 @@ import {
 import {
   PACK_OPTIONS,
   getPackPrice,
+  discountForQuantity,
   formatMoney,
 } from "@/data/product-detail-config";
 
@@ -468,18 +469,9 @@ export default function ProductDetails({
   const unitPrice = variant?.price ?? 0;
   const hasPrice = variant?.price != null && Number.isFinite(unitPrice);
 
-  const bundleActive = Boolean(pack && quantity >= packSize);
-  const discountPercent = bundleActive && pack ? pack.discountPercent : 0;
-
-  const extraBottles = bundleActive ? quantity - packSize : 0;
-
-  const totalPrice = bundleActive
-    ? Math.round(
-        (getPackPrice(unitPrice, packSize, discountPercent) +
-          extraBottles * unitPrice) *
-          100,
-      ) / 100
-    : Math.round(quantity * unitPrice * 100) / 100;
+  /* Same rule WooCommerce charges: the tier applies to the whole line. */
+  const discountPercent = discountForQuantity(quantity);
+  const totalPrice = getPackPrice(unitPrice, quantity, discountPercent);
 
   const totalBottles = quantity;
 
@@ -539,18 +531,8 @@ export default function ProductDetails({
     }
 
     try {
-      let added: boolean;
-      if (bundleActive) {
-        added = await addItem(product, variant, 1, { packSize });
-
-        if (added && extraBottles > 0) {
-          added = await addItem(product, variant, extraBottles, {
-            packSize: 1,
-          });
-        }
-      } else {
-        added = await addItem(product, variant, quantity, { packSize: 1 });
-      }
+      // One line of `quantity`; WooCommerce applies the bundle tier to it.
+      const added = await addItem(product, variant, quantity, { packSize: 1 });
 
       setCartMessage(added ? "" : "Unable to add product to cart.");
     } catch (error) {
