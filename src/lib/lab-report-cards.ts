@@ -3,7 +3,7 @@
  * `tpc/v1/lab-reports` publishes the analytical record, not the page around
  * it. Three things live only here: the product photograph the card shows,
  * which is a local asset; the element id each card has rendered with since
- * the directory was a checked-in file; and Sermorelin's certificate, which is
+ * the directory was a checked-in file; and one certificate that is
  * a supplied PDF this site hosts itself rather than links to WordPress
  * (public/reports/README.md). The array order is the order the library lists
  * its cards in.

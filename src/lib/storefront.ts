@@ -1,5 +1,4 @@
 import type { Product } from "./types";
-import { productIdentityFor } from "../data/product-identities.ts";
 
 /* The product shape Spectrum's UI components were built around. Every card,
    the product page, Quick View, search and the cart suggestions read this;
@@ -32,12 +31,8 @@ export type StorefrontProduct = {
 };
 
 export function toStorefrontProduct(product: Product): StorefrontProduct {
-  const identity = productIdentityFor(product.id);
-  const imageFilename = product.image.split(/[?#]/, 1)[0]?.split("/").at(-1);
-  const imageAlt =
-    identity && imageFilename?.toLowerCase() === identity.imageFilename
-      ? `Vial labeled ${identity.originalName}; listed as ${product.name}`
-      : product.name;
+  // PRISM: alt text carries only the coded product name; vial art is relabeled.
+  const imageAlt = product.name;
   const variants = product.variations.map((variation) => ({
     id: variation.id,
     ...(variation.externalId ? { externalId: variation.externalId } : {}),

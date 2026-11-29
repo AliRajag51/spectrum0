@@ -52,3 +52,6 @@ yarn-error.log*
 
 # Generated sample COA (copied into public/assets by scripts/generate-sample-coa.py)
 /output/
+
+# Private compliance documents (PRISM reports). Never commit or deploy.
+/private/
