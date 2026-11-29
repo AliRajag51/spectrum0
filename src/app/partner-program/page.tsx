@@ -140,7 +140,7 @@ const benefits = [
   },
 ];
 
-const suggestedSlugs = ["bpc-157", "tesamorelin", "selank", "tb-500"];
+const suggestedSlugs = ["bpc-157", "tb-500", "selank", "ghk-cu"];
 
 type PricedItem = {
   product: StorefrontProduct;

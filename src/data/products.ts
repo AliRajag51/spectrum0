@@ -121,7 +121,7 @@ export const snapshotProducts: SnapshotProduct[] = [
     name: "BPC-157",
     category: "Research Peptides",
     description:
-      "Synthetic peptide supplied for controlled laboratory experiments and analytical research.",
+      "BPC-157 is a synthetic 15-amino acid peptide (C62H98N16O22, 1419.5 g/mol) supplied as a lyophilized research reference standard. Supplied for in-vitro binding assays, structural analysis and analytical method development. Not for use in any living organism.",
     image: "/products/BPC-157.webp",
     badge: "Popular",
     variants: [
@@ -201,7 +201,7 @@ export const snapshotProducts: SnapshotProduct[] = [
     name: "DSIP",
     category: "Research Peptides",
     description:
-      "Delta sleep-inducing peptide supplied for scientific and analytical laboratory research.",
+      "DSIP is a synthetic 9-amino acid peptide (Trp-Ala-Gly-Gly-Asp-Ala-Ser-Gly-Glu) supplied as a lyophilized research reference standard for in-vitro receptor binding assays and analytical method development. Not for use in any living organism.",
     image: "/products/DSIP.webp",
     badge: null,
     variants: [
@@ -241,7 +241,7 @@ export const snapshotProducts: SnapshotProduct[] = [
     name: "Epitalon",
     category: "Research Peptides",
     description:
-      "Synthetic tetrapeptide supplied for laboratory research and biochemical analysis.",
+      "Epitalon is a synthetic 4-amino acid peptide (Ala-Glu-Asp-Gly) supplied as a lyophilized research reference standard for in-vitro enzyme activity assays and structural analysis. Not for use in any living organism.",
     image: "/products/epitalon.webp",
     badge: null,
     variants: [
@@ -261,7 +261,7 @@ export const snapshotProducts: SnapshotProduct[] = [
     name: "GHK-Cu",
     category: "Research Peptides",
     description:
-      "Copper-binding peptide supplied for research into peptide chemistry and molecular interactions.",
+      "GHK-Cu is a copper-binding tripeptide complex (Gly-His-Lys with Cu2+) supplied as a lyophilized research reference standard for in-vitro metal-binding studies, cell-culture assays and analytical method development. Not for use in any living organism.",
     image: "/products/ghk-cu.webp",
     badge: "Popular",
     variants: [
@@ -424,16 +424,16 @@ export const snapshotProducts: SnapshotProduct[] = [
   },
   {
     id: "20",
-    slug: "melanotan-i",
-    name: "Melanotan-I",
+    slug: "sb-mi",
+    name: "SB-MI",
     category: "Research Peptides",
     description:
-      "Synthetic peptide analog supplied exclusively for laboratory research.",
-    image: "/products/melanotan-i.webp",
+      "SB-MI is a synthetic peptide supplied as a lyophilized research reference standard for in-vitro receptor binding assays and analytical method development. Not for use in any living organism.",
+    image: "/products/sb-mi.webp",
     badge: null,
     variants: [
       {
-        id: "melanotan-i-10mg",
+        id: "sb-mi-10mg",
         label: "10mg",
         price: 49,
         compareAt: 59,
@@ -468,7 +468,7 @@ export const snapshotProducts: SnapshotProduct[] = [
     name: "MOTS-C",
     category: "Research Peptides",
     description:
-      "Mitochondrial-derived peptide supplied for laboratory-based biochemical research.",
+      "MOTS-C is a synthetic 16-amino acid peptide (C101H152N28O22S2, 2174.6 g/mol) supplied as a lyophilized research reference standard for in-vitro cell-culture assays and analytical method development. Not for use in any living organism.",
     image: "/products/mots-c.webp",
     badge: "Popular",
     variants: [
@@ -495,7 +495,7 @@ export const snapshotProducts: SnapshotProduct[] = [
     name: "NAD+",
     category: "Research Compounds",
     description:
-      "Nicotinamide adenine dinucleotide compound for biochemical research and laboratory analysis.",
+      "NAD+ (nicotinamide adenine dinucleotide, C21H27N7O14P2) is a coenzyme supplied as a lyophilized research reference standard for in-vitro enzyme kinetics and redox assays. Not for use in any living organism.",
     image: "/products/nad-plus.webp",
     badge: "Popular",
     variants: [
@@ -518,16 +518,16 @@ export const snapshotProducts: SnapshotProduct[] = [
   },
   {
     id: "24",
-    slug: "oxytocin",
-    name: "Oxytocin",
+    slug: "sb-ot",
+    name: "SB-Ot",
     category: "Research Peptides",
     description:
-      "Synthetic oxytocin peptide supplied for laboratory-based scientific research.",
-    image: "/products/oxytocin.webp",
+      "SB-Ot is a synthetic peptide supplied as a lyophilized research reference standard for in-vitro receptor binding assays and analytical method development. Not for use in any living organism.",
+    image: "/products/sb-ot.webp",
     badge: null,
     variants: [
       {
-        id: "oxytocin-5mg",
+        id: "sb-ot-5mg",
         label: "5mg",
         price: 49,
         compareAt: 59,
@@ -538,16 +538,16 @@ export const snapshotProducts: SnapshotProduct[] = [
   },
   {
     id: "25",
-    slug: "pt-141",
-    name: "PT-141",
+    slug: "sb-141",
+    name: "SB-141",
     category: "Research Peptides",
     description:
-      "Synthetic peptide analog supplied for controlled laboratory investigation.",
-    image: "/products/pt-141.webp",
+      "SB-141 is a synthetic peptide supplied as a lyophilized research reference standard for in-vitro receptor binding assays and analytical method development. Not for use in any living organism.",
+    image: "/products/sb-141.webp",
     badge: null,
     variants: [
       {
-        id: "pt-141-10mg",
+        id: "sb-141-10mg",
         label: "10mg",
         price: 59,
         compareAt: 75,
@@ -589,7 +589,7 @@ export const snapshotProducts: SnapshotProduct[] = [
     name: "Selank",
     category: "Research Peptides",
     description:
-      "Synthetic peptide supplied for scientific research and biochemical investigation.",
+      "Selank is a synthetic 7-amino acid peptide (Thr-Lys-Pro-Arg-Pro-Gly-Pro) supplied as a lyophilized research reference standard for in-vitro receptor binding assays and analytical method development. Not for use in any living organism.",
     image: "/products/selank.webp",
     badge: null,
     variants: [
@@ -625,16 +625,16 @@ export const snapshotProducts: SnapshotProduct[] = [
   },
   {
     id: "29",
-    slug: "sermorelin",
-    name: "Sermorelin",
+    slug: "sb-sr",
+    name: "SB-Sr",
     category: "Research Peptides",
     description:
-      "Synthetic peptide analog supplied for scientific investigation in laboratory settings.",
-    image: "/products/sermorelin.webp",
+      "SB-Sr is a synthetic peptide supplied as a lyophilized research reference standard for in-vitro receptor binding assays and analytical method development. Not for use in any living organism.",
+    image: "/products/sb-sr.webp",
     badge: null,
     variants: [
       {
-        id: "sermorelin-10mg",
+        id: "sb-sr-10mg",
         label: "10mg",
         price: 69,
         compareAt: 85,
@@ -645,16 +645,16 @@ export const snapshotProducts: SnapshotProduct[] = [
   },
   {
     id: "30",
-    slug: "ss-31",
-    name: "SS-31",
+    slug: "sb-s31",
+    name: "SB-S31",
     category: "Research Peptides",
     description:
-      "Synthetic tetrapeptide supplied for laboratory investigation and biochemical analysis.",
-    image: "/products/ss-31.webp",
+      "SB-S31 is a synthetic peptide supplied as a lyophilized research reference standard for in-vitro receptor binding assays and analytical method development. Not for use in any living organism.",
+    image: "/products/sb-s31.webp",
     badge: null,
     variants: [
       {
-        id: "ss-31-10mg",
+        id: "sb-s31-10mg",
         label: "10mg",
         price: 79,
         compareAt: 95,
@@ -669,7 +669,7 @@ export const snapshotProducts: SnapshotProduct[] = [
     name: "TB-500",
     category: "Research Peptides",
     description:
-      "Synthetic peptide supplied for controlled laboratory research and analytical applications.",
+      "TB-500 is a synthetic peptide fragment modeled on the actin-binding region of Thymosin Beta-4 (C212H350N56O78S, 4963.4 g/mol), supplied as a lyophilized research reference standard for in-vitro actin-binding and cell-culture assays. Not for use in any living organism.",
     image: "/products/tb-500.webp",
     badge: "Popular",
     variants: [
@@ -692,16 +692,16 @@ export const snapshotProducts: SnapshotProduct[] = [
   },
   {
     id: "32",
-    slug: "tesamorelin",
-    name: "Tesamorelin",
+    slug: "sb-tes",
+    name: "SB-Tes",
     category: "Research Peptides",
     description:
-      "Synthetic peptide analog supplied for controlled scientific and laboratory research.",
-    image: "/products/tesamorelin.webp",
+      "SB-Tes is a synthetic peptide supplied as a lyophilized research reference standard for in-vitro receptor binding assays and analytical method development. Not for use in any living organism.",
+    image: "/products/sb-tes.webp",
     badge: null,
     variants: [
       {
-        id: "tesamorelin-10mg",
+        id: "sb-tes-10mg",
         label: "10mg",
         price: 89,
         compareAt: 109,
@@ -712,16 +712,16 @@ export const snapshotProducts: SnapshotProduct[] = [
   },
   {
     id: "33",
-    slug: "tesamorelin-ipamorelin-blend",
-    name: "Tesamorelin + Ipamorelin Blend",
+    slug: "sb-tes-ipamorelin-blend",
+    name: "SB-Tes + Ipamorelin Blend",
     category: "Research Blends",
     description:
-      "Combined peptide formulation containing Tesamorelin and Ipamorelin for laboratory research.",
-    image: "/products/tesamorelin-ipamorelin.webp",
+      "SB-Tes + Ipamorelin Blend is a lyophilized research blend of two synthetic peptides supplied as a reference material for in-vitro comparative assays and analytical method development. Not for use in any living organism.",
+    image: "/products/sb-tes-ipamorelin.webp",
     badge: null,
     variants: [
       {
-        id: "tesamorelin-ipamorelin-15mg",
+        id: "sb-tes-ipamorelin-blend-15mg",
         label: "15mg",
         price: 119,
         compareAt: 139,
@@ -732,16 +732,16 @@ export const snapshotProducts: SnapshotProduct[] = [
   },
   {
     id: "34",
-    slug: "thymosin-alpha-1",
-    name: "Thymosin Alpha-1",
+    slug: "sb-ta1",
+    name: "SB-Ta1",
     category: "Research Peptides",
     description:
-      "Synthetic peptide supplied for scientific investigation and laboratory analysis.",
-    image: "/products/thymosin-alpha-1.webp",
+      "SB-Ta1 is a synthetic peptide supplied as a lyophilized research reference standard for in-vitro receptor binding assays and analytical method development. Not for use in any living organism.",
+    image: "/products/sb-ta1.webp",
     badge: null,
     variants: [
       {
-        id: "thymosin-alpha-1-5mg",
+        id: "sb-ta1-5mg",
         label: "5mg",
         price: 69,
         compareAt: 85,
@@ -756,7 +756,7 @@ export const snapshotProducts: SnapshotProduct[] = [
     name: "Wolverine",
     category: "Research Blends",
     description:
-      "Multi-peptide research blend supplied for controlled laboratory investigation.",
+      "Wolverine is a lyophilized research blend of two synthetic peptides, BPC-157 and TB-500, supplied as a reference material for in-vitro comparative assays and analytical method development. Not for use in any living organism.",
     image: "/products/wolverine.webp",
     badge: "Featured",
     variants: [

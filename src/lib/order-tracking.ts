@@ -93,7 +93,7 @@ export const sampleTrackedOrder: TrackedOrder = {
   currency: "USD",
   total: "100.00",
   items: [
-    { name: "Tesamorelin · 10 MG", quantity: 1, total: "62.00" },
+    { name: "BPC-157 · 10 MG", quantity: 1, total: "62.00" },
     { name: "GHK-Cu · 50 MG", quantity: 1, total: "38.00" },
   ],
   shipments: [],

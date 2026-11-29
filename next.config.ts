@@ -24,13 +24,9 @@ const config: NextConfig = {
   eslint: { ignoreDuringBuilds: true },
   images: { remotePatterns: wooImagePatterns() },
   async redirects() {
-    // Renamed for the PRISM review: old product addresses move permanently.
+    /* PRISM review: renamed products (SB-*) deliberately have NO forwarding from
+       their old drug-name addresses; those must 404. */
     return [
-      { source: "/products/cagrilintide", destination: "/products/sb-cg", permanent: true },
-      { source: "/products/eloralintinde", destination: "/products/sb-el", permanent: true },
-      { source: "/products/eloralintide", destination: "/products/sb-el", permanent: true },
-      { source: "/product/cagrilintide", destination: "/products/sb-cg", permanent: true },
-      { source: "/product/eloralintinde", destination: "/products/sb-el", permanent: true },
       // Old WooCommerce product addresses (/product/<slug>) land on the storefront page.
       { source: "/product/:slug", destination: "/products/:slug", permanent: true },
     ];
